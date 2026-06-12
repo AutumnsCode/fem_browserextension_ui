@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Frontend Mentor | Browser extensions manager UI",
   description: "Frontend Mentor | Browser extensions manager UI",
+  icons: "/favicon-32x32.png"
 };
 
 export default function RootLayout({
@@ -17,7 +18,11 @@ export default function RootLayout({
       lang="en"
       className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body
+        className="min-h-full flex flex-col px-4 sm:px-8 pt-6 lg:pt-10 pb-16"
+      >
+        {children}
+      </body>
     </html>
   );
 }
