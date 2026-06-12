@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer theme, fonts;
+@layer theme {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --neutral-900: #091540;
+    --neutral-800: #202535;
+    --neutral-700: #2f364b;
+    --neutral-600: #535868;
+    --neutral-400: #c6c6c6;
+    --neutral-300: #d6e2f5;
+    --neutral-200: #eee;
+    --neutral-100: #fbfdfe;
+    --red-400: #f25c54;
+    --red-500: #de4840;
+    --red-700: #c7231a;
+
+    --gradient-one: #ebf2fc;
+    --gradient-two: #eefbf9;
+
+    --foreground: var(--neutral-900)
+
+    
+  }
+
+  @media(prefers-color-scheme: dark) {
+    :root {
+      --background: #000;
+      --gradient-one: #04091b;
+      --gradient-two: var(--neutral-900);
+      --foreground: var(--neutral-100);
+    }
+  }
+
+  @theme inline {
+    --color-gradient-one: var(--gradient-one);
+    --color-gradient-two: var(--gradient-two);
+    --color-foreground: var(--foreground);
+  }
+}
+
+
+@layer fonts {
+  /* noto-sans-regular - latin */
+  @font-face {
+    font-display: swap;
+    /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    src: url('./assets/fonts/noto-sans-v42-latin-regular.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  
+  /* noto-sans-500 - latin */
+  @font-face {
+    font-display: swap;
+    /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    src: url('./assets/fonts/noto-sans-v42-latin-500.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  
+  /* noto-sans-700 - latin */
+  @font-face {
+    font-display: swap;
+    /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 700;
+    src: url('./assets/fonts/noto-sans-v42-latin-700.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+  :root {
+    --font-sans: "Noto Sans", sans-serif;
+
+    font-family: var(--font-sans);
+  }
+
+  @theme inline {
+    --text-4xl: 2.125rem;
+    --tracking-tighter: -1px;
+    --tracking-tight: -0.5px;
+    --tracking-normal: -0.3px;
+    --tracking-wide: -0.2px;
+    --leading-snug: 1.4;
+    --leading-tight: 1.2;
+  }
+
+  .text-preset-1 {
+    @apply text-4xl/8.5 font-bold tracking-tighter
+  }
+
+  .text-preset-2 {
+    @apply text-2xl/tight font-bold tracking-wide
+  }
+
+  .text-preset-3 {
+    @apply text-2xl/snug tracking-normal
+  }
+
+  .text-preset-4 {
+    @apply font-medium text-2xl/snug tracking-normal
+  }
+
+  .text-preset-5 {
+    @apply text-base/snug tracking-tight
+  }
+
+  .text-preset-6 {
+    @apply text-base/snug font-medium tracking-tight
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-linear-to-b from-gradient-one to-gradient-two text-foreground
 }
+
