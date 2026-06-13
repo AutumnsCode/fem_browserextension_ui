@@ -1,6 +1,10 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-@layer theme, fonts;
+@custom-variant dark (&:is(.dark *));
+
+@layer theme, fonts, default;
 @layer theme {
   :root {
     --neutral-900: #091540;
@@ -18,27 +22,37 @@
     --gradient-one: #ebf2fc;
     --gradient-two: #eefbf9;
 
-    --foreground: var(--neutral-900)
-
-    
+    --foreground: var(--neutral-900);
+    --outline: var(--red-400);
+    --header: var(--neutral-100);
+    --header-border: var(--neutral-300);
+    --header-shadow-clr: #D9E5F4;
+    --toggle-btn: var(--neutral-200);
   }
 
-  @media(prefers-color-scheme: dark) {
-    :root {
-      --background: #000;
-      --gradient-one: #04091b;
-      --gradient-two: var(--neutral-900);
-      --foreground: var(--neutral-100);
-    }
+  html.dark {
+    --background: #000;
+    --gradient-one: #04091b;
+    --gradient-two: var(--neutral-900);
+    --foreground: var(--neutral-100);
+
+    --header: var(--neutral-800);
+    --header-border: var(--neutral-800);
+    --header-shadow-clr: transparent;
+    --toggle-btn: var(--neutral-700);
   }
 
   @theme inline {
     --color-gradient-one: var(--gradient-one);
     --color-gradient-two: var(--gradient-two);
     --color-foreground: var(--foreground);
+    --color-header: var(--header);
+    --color-header-border: var(--header-border);
+    --color-header-shadow-clr: var(--header-shadow-clr);
+    --color-toggle-btn: var(--toggle-btn);
+    --color-outline-border: var(--red-400);
   }
 }
-
 
 @layer fonts {
   /* noto-sans-regular - latin */
@@ -51,7 +65,7 @@
     src: url('./assets/fonts/noto-sans-v42-latin-regular.woff2') format('woff2');
     /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
-  
+
   /* noto-sans-500 - latin */
   @font-face {
     font-display: swap;
@@ -62,7 +76,7 @@
     src: url('./assets/fonts/noto-sans-v42-latin-500.woff2') format('woff2');
     /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
-  
+
   /* noto-sans-700 - latin */
   @font-face {
     font-display: swap;
@@ -115,7 +129,17 @@
   }
 }
 
+@layer default {
+  @theme inline {
+    --shadow-header: 0 2px 3px 0 var(--color-header-shadow-clr);
+    --radius-2.5: 0.625rem;
+    --radius-5: 1.25rem;
+  }
+}
+
 body {
   @apply bg-linear-to-b from-gradient-one to-gradient-two text-foreground
 }
+
+
 

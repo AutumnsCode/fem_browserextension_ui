@@ -1,52 +1,49 @@
-import { Listener, ThemeSnapshot, type Theme } from "../types";
+import { Listener, Theme, ThemeSnapshot } from "../types";
 
-let currentTheme: Theme = "light"
-let isMounted = false
-const listeners = new Set<Listener>()
 
+const listeners = new Set<Listener>();
 
 const SERVER_SNAPSHOT: ThemeSnapshot = {
-  theme: "light" as Theme,
+  theme: "light",
   mounted: false,
 };
 
-const CLIENT_SNAPSHOT: ThemeSnapshot = {
-  theme: currentTheme,
-  mounted: isMounted,
+let clientSnapshot: ThemeSnapshot = {
+  theme: "light",
+  mounted: false,
 };
 
-
-export function getServerSnapshot():ThemeSnapshot {
-  return SERVER_SNAPSHOT
+export function getServerSnapshot(): ThemeSnapshot {
+  return SERVER_SNAPSHOT;
 }
 
-export function getSnapshot(): ThemeSnapshot{
-  return CLIENT_SNAPSHOT
+export function getSnapshot(): ThemeSnapshot {
+  return clientSnapshot;
 }
 
 export function subscribe(listener: Listener) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
 export function setTheme(theme: Theme) {
-  currentTheme = theme
+  clientSnapshot = { ...clientSnapshot, theme };
 
-  document.documentElement.classList.toggle("dark", theme === "dark")
-  localStorage.setItem("theme", theme)
-  listeners.forEach((l) =>l())
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  localStorage.setItem("theme", theme);
+
+  listeners.forEach((l) => l());
 }
 
 export function initTheme() {
-  const saved = localStorage.getItem("theme") as Theme | null
+  const saved = localStorage.getItem("theme") as Theme | null;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+  const initial = saved ?? (systemDark ? "dark" : "light");
 
-  const initial = saved ?? (systemDark ? "dark" : "light")
-  
-  setTheme(initial)
+  clientSnapshot = { theme: initial, mounted: true };
+  document.documentElement.classList.toggle("dark", initial === "dark");
+  localStorage.setItem("theme", initial);
 
-  isMounted = true
-
-  listeners.forEach((l) => l())
+  listeners.forEach((l) => l());
 }

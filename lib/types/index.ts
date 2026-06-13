@@ -14,3 +14,12 @@ export type ThemeSnapshot = {
   theme: Theme
   mounted: boolean
 }
+
+export type ExtensionsType = {
+  logo: string,
+  name: string,
+  description: string,
+  isActive: boolean
+}
+
+export type filterOption = "all" | "active" | "inactive"
